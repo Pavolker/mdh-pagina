@@ -121,19 +121,35 @@
     <section class="relative overflow-hidden">
         <div class="absolute inset-0 z-0 opacity-50"
             style="background-image: radial-gradient(circle at 50% 0%, #f1ede5 0%, #faf8f4 70%);"></div>
-        <div class="relative z-10 max-w-4xl mx-auto text-center px-4 md:px-10 py-16 md:py-24 flex flex-col gap-6 items-center">
-            <span
-                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium">
-                <span class="material-symbols-outlined text-base">hub</span>
-                Ecossistema MDH
-            </span>
-            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.1] text-transparent bg-clip-text bg-gradient-to-br from-ink via-ink to-ink-faint">
-                Editora, Consultoria e<br class="hidden sm:block" /> Conhecimento em um só lugar
-            </h1>
-            <p class="text-lg md:text-xl text-ink-muted max-w-2xl font-light leading-relaxed">
-                Explore os três eixos da MDH e acesse as ferramentas de IA que ampliam a inteligência de pessoas e
-                organizações.
-            </p>
+        <div class="relative z-10 max-w-[1280px] mx-auto px-4 md:px-10 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+            <div class="flex flex-col gap-6 items-start text-left">
+                <span
+                    class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium">
+                    <span class="material-symbols-outlined text-base">hub</span>
+                    Ecossistema MDH
+                </span>
+                <h1 class="text-4xl md:text-5xl xl:text-6xl font-extrabold tracking-tight leading-[1.1] text-transparent bg-clip-text bg-gradient-to-br from-ink via-ink to-ink-faint">
+                    Editora, Consultoria e Conhecimento em um só lugar
+                </h1>
+                <p class="text-lg md:text-xl text-ink-muted max-w-xl font-light leading-relaxed">
+                    Explore os três eixos da MDH e acesse as ferramentas de IA que ampliam a inteligência de pessoas e
+                    organizações.
+                </p>
+                <div class="flex flex-wrap gap-3 pt-1">
+                    <a href="#eixos"
+                        class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white font-semibold hover:bg-primary/90 transition no-underline">
+                        Explorar os eixos
+                        <span class="material-symbols-outlined text-base">arrow_downward</span>
+                    </a>
+                    <a href="#ferramentas"
+                        class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-line text-ink font-semibold hover:border-primary/50 hover:text-primary transition no-underline">
+                        Ferramentas de IA
+                    </a>
+                </div>
+            </div>
+            <div id="vitrine" class="self-stretch">
+                <!-- Vitrine renderizada por JS -->
+            </div>
         </div>
     </section>
 
@@ -145,7 +161,7 @@
             <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-ink-faint">search</span>
             <input id="hub-search" type="text" placeholder="Buscar eixos, ferramentas…"
                 autocomplete="off"
-                class="w-full pl-12 pr-4 py-3 rounded-full bg-surface-dark border border-line text-ink placeholder-white/40 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition" />
+                class="w-full pl-12 pr-4 py-3 rounded-full bg-surface-dark border border-line text-ink placeholder-ink-faint focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition" />
         </div>
     </div>
 
@@ -175,12 +191,12 @@
                     <div class="flex flex-col gap-2">
                         <label class="text-sm font-medium text-ink" for="lead-nome">Nome Completo</label>
                         <input id="lead-nome" name="nome" type="text" required placeholder="Seu nome"
-                            class="w-full px-5 py-3 rounded-full bg-background-dark border border-line text-ink placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition" />
+                            class="w-full px-5 py-3 rounded-full bg-background-dark border border-line text-ink placeholder-ink-faint focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition" />
                     </div>
                     <div class="flex flex-col gap-2">
                         <label class="text-sm font-medium text-ink" for="lead-email">Email Corporativo</label>
                         <input id="lead-email" name="email" type="email" required placeholder="seu@email.com"
-                            class="w-full px-5 py-3 rounded-full bg-background-dark border border-line text-ink placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition" />
+                            class="w-full px-5 py-3 rounded-full bg-background-dark border border-line text-ink placeholder-ink-faint focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition" />
                     </div>
                 </div>
                 <div class="flex flex-col gap-2">
@@ -198,7 +214,7 @@
                     <label class="text-sm font-medium text-ink" for="lead-demanda">Sua Demanda</label>
                     <textarea id="lead-demanda" name="demanda" rows="4" required
                         placeholder="Descreva brevemente como podemos ajudar..."
-                        class="w-full px-5 py-3 rounded-lg bg-background-dark border border-line text-ink placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition"></textarea>
+                        class="w-full px-5 py-3 rounded-lg bg-background-dark border border-line text-ink placeholder-ink-faint focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition"></textarea>
                 </div>
                 <button type="submit"
                     class="w-full py-4 rounded-full bg-primary text-white font-bold text-lg hover:bg-primary/90 transition active:scale-[.99]">
@@ -277,6 +293,60 @@
             { title: "ComTesta", url: "https://comtesta.netlify.app/", description: "Analisa ideias e decisões, mostrando se são bem construídas ou se têm falhas de lógica.", icon: "fact_check" },
             { title: "ZDP-IA", url: "https://zdp-ia.netlify.app/", description: "Compara as habilidades humanas com as das principais IAs do mundo.", icon: "compare_arrows" }
         ];
+
+        /* Vitrine: destaque rotativo (marketing/venda) */
+        const VITRINE = [
+            { tipo: "Serviço", titulo: "Transformação Estratégica com Times Centauro", desc: "Sua organização pronta para a era da IA: diagnóstico, planejamento e times híbridos humano-IA.", url: "https://pavolker.github.io/academia-mdh/#consultoria", cta: "Conhecer a consultoria" },
+            { tipo: "Serviço", titulo: "Mentoria Liderança Centauro", desc: "40 horas de acompanhamento 1:1 para você liderar equipes híbridas com confiança.", url: "https://pavolker.github.io/academia-mdh/#mentorias", cta: "Quero uma mentoria" },
+            { tipo: "Curso", titulo: "Estratégia das Perguntas", desc: "Oficina de 16h para dominar a arte de fazer as perguntas certas e destravar a inovação.", url: "https://pavolker.github.io/academia-mdh/#oficinas", cta: "Ver o curso" },
+            { tipo: "Palestra", titulo: "Liderança Centauro: o futuro das equipes", desc: "Palestra de 2h para inspirar líderes e gestores na era da inteligência artificial.", url: "https://pavolker.github.io/academia-mdh/#palestras", cta: "Agendar palestra" },
+            { tipo: "Livro", titulo: "Acervo da Editora MDH", desc: "Clássicos seminais, filosofia, IA e ciências humanas para leitura imediata em PDF.", url: "https://portal-mdh-production.up.railway.app", cta: "Explorar o catálogo" },
+            { tipo: "Ebook", titulo: "Biblioteca Centauro: 25 eBooks", desc: "Conhecimento essencial sobre IA, liderança e times centauro, ao seu alcance.", url: "https://pavolker.github.io/biblioteca-centauro/", cta: "Abrir a biblioteca" },
+            { tipo: "Ferramenta", titulo: "Detecta IA", desc: "Descubra em segundos se um texto foi escrito por um humano ou por inteligência artificial.", url: "https://detecta-ia.netlify.app/", cta: "Testar agora" },
+            { tipo: "Ferramenta", titulo: "ComTesta", desc: "Teste suas ideias e decisões antes de colocá-las em prática — com análise crítica da IA.", url: "https://comtesta.netlify.app/", cta: "Analisar uma ideia" },
+            { tipo: "Ferramenta", titulo: "ZDP-IA", desc: "Veja onde a IA já superou o ser humano e prepare sua estratégia.", url: "https://zdp-ia.netlify.app/", cta: "Ver o ranking" },
+            { tipo: "Conteúdo", titulo: "Briefing Turing", desc: "Análise estratégica diária do que realmente importa na inteligência artificial.", url: "https://ai-centauro.netlify.app/posts/", cta: "Ler os artigos" },
+            { tipo: "Ferramenta", titulo: "Competência IA", desc: "Avalie seu nível de domínio das habilidades essenciais para trabalhar com IA.", url: "https://competencia-ia.netlify.app/", cta: "Fazer a avaliação" },
+            { tipo: "Ferramenta", titulo: "Custo do Amanhã", desc: "Quanto custa não agir? Simule o preço de adiar a tecnologia e a inovação.", url: "https://custo-amanha.netlify.app/", cta: "Simular o custo" }
+        ];
+
+        let vitrineIndex = -1;
+        function pickVitrine() {
+            let i;
+            do { i = Math.floor(Math.random() * VITRINE.length); } while (VITRINE.length > 1 && i === vitrineIndex);
+            vitrineIndex = i;
+            return VITRINE[i];
+        }
+
+        function renderVitrine() {
+            const item = pickVitrine();
+            document.getElementById('vitrine').innerHTML = `
+                <div class="relative rounded-lg border border-primary/30 bg-surface-dark shadow-xl p-7 md:p-9 flex flex-col gap-5 h-full overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-primary"></div>
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="inline-flex items-center gap-2 text-sm font-bold text-ink-muted">
+                            <span class="material-symbols-outlined text-primary">storefront</span>
+                            Vitrine MDH
+                        </span>
+                        <button id="vitrine-shuffle"
+                            class="inline-flex items-center gap-1 text-sm font-semibold text-ink-muted hover:text-primary transition-colors"
+                            aria-label="Mostrar outro destaque">
+                            <span class="material-symbols-outlined text-lg">shuffle</span> Outro
+                        </button>
+                    </div>
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">${item.tipo}</span>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-extrabold leading-tight text-ink">${item.titulo}</h2>
+                    <p class="text-ink-muted leading-relaxed">${item.desc}</p>
+                    <a href="${item.url}" target="_blank" rel="noopener"
+                        class="mt-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-primary text-white font-bold text-lg hover:bg-primary/90 transition no-underline">
+                        ${item.cta}
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                </div>`;
+            document.getElementById('vitrine-shuffle').addEventListener('click', renderVitrine);
+        }
 
         /* =====================================================================
          *  RENDERIZAÇÃO
@@ -462,6 +532,7 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             renderHub();
+            renderVitrine();
             const search = document.getElementById('hub-search');
             if (search) {
                 search.addEventListener('input', () => filterHub(search.value));
