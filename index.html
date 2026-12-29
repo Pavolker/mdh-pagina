@@ -244,9 +244,8 @@
                 title: "Consultoria",
                 tagline: "Transformação de organizações",
                 description: "Diagnóstico, planejamento e implementação de times híbridos humano-IA.",
-                url: "",
-                icon: "handshake",
-                soon: true
+                url: "https://pavolker.github.io/academia-mdh/#consultoria",
+                icon: "handshake"
             },
             {
                 title: "Conhecimento",
@@ -256,7 +255,9 @@
                 subitems: [
                     { label: "Biblioteca Centauro", url: "https://pavolker.github.io/biblioteca-centauro/", icon: "menu_book" },
                     { label: "Blog Turing", url: "https://ai-centauro.netlify.app/posts/", icon: "article" },
-                    { label: "Vídeos", url: "https://mdh-video.netlify.app/", icon: "play_circle" }
+                    { label: "Vídeos", url: "https://mdh-video.netlify.app/", icon: "play_circle" },
+                    { label: "Cursos", url: "https://pavolker.github.io/academia-mdh/#oficinas", icon: "cast_for_education" },
+                    { label: "Palestras", url: "https://pavolker.github.io/academia-mdh/#palestras", icon: "campaign" }
                 ]
             }
         ];
@@ -322,6 +323,29 @@
                             <p class="text-sm text-white/40 leading-relaxed">${eixo.description}</p>
                         </div>
                     </div>`;
+            }
+
+            if (eixo.url) {
+                return `
+                    <a href="${eixo.url}" target="_blank" rel="noopener"
+                       data-search="${eixoSearchText(eixo)}"
+                       class="hub-card group flex flex-col gap-4 p-6 rounded-lg border border-white/10 bg-surface-dark/60 hover:bg-surface-dark no-underline">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 text-primary border border-primary/20">
+                                <span class="material-symbols-outlined text-2xl">${eixo.icon}</span>
+                            </span>
+                            <span class="material-symbols-outlined text-white/30 group-hover:text-primary transition-colors">open_in_new</span>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="text-lg font-bold text-white group-hover:text-primary transition-colors">${eixo.title}</h3>
+                            ${eixo.tagline ? `<p class="text-sm text-white/60">${eixo.tagline}</p>` : ''}
+                            ${eixo.description ? `<p class="text-sm text-white/40 leading-relaxed">${eixo.description}</p>` : ''}
+                        </div>
+                        <span class="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                            Acessar
+                            <span class="material-symbols-outlined text-base transition-transform group-hover:translate-x-1">arrow_forward</span>
+                        </span>
+                    </a>`;
             }
 
             const chips = (eixo.subitems || []).map(s => `
