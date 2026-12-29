@@ -162,6 +162,55 @@
     </div>
 
     <!-- ============================================================
+         CONTATO
+         ============================================================ -->
+    <section id="contato" class="scroll-mt-24 max-w-4xl mx-auto px-4 md:px-10 pb-24">
+        <div class="bg-surface-dark rounded-lg p-8 md:p-12 border border-white/10">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">Fale com a MDH</h2>
+                <p class="text-white/60 max-w-lg mx-auto">Registre seu interesse em nossas soluções ou envie uma
+                    demanda específica. Nossa equipe entrará em contato.</p>
+            </div>
+            <form id="contact-form" class="space-y-5">
+                <div class="grid md:grid-cols-2 gap-5">
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-medium text-white/80" for="lead-nome">Nome Completo</label>
+                        <input id="lead-nome" name="nome" type="text" required placeholder="Seu nome"
+                            class="w-full px-5 py-3 rounded-full bg-background-dark border border-white/10 text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition" />
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="text-sm font-medium text-white/80" for="lead-email">Email Corporativo</label>
+                        <input id="lead-email" name="email" type="email" required placeholder="seu@email.com"
+                            class="w-full px-5 py-3 rounded-full bg-background-dark border border-white/10 text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition" />
+                    </div>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-medium text-white/80" for="lead-interesse">Área de Interesse</label>
+                    <select id="lead-interesse" name="interesse"
+                        class="w-full px-5 py-3 rounded-full bg-background-dark border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition">
+                        <option value="Consultoria Empresarial">Consultoria Empresarial</option>
+                        <option value="Cursos e Treinamentos">Cursos e Treinamentos</option>
+                        <option value="Ferramentas de IA">Ferramentas de IA</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-medium text-white/80" for="lead-demanda">Sua Demanda</label>
+                    <textarea id="lead-demanda" name="demanda" rows="4" required
+                        placeholder="Descreva brevemente como podemos ajudar..."
+                        class="w-full px-5 py-3 rounded-lg bg-background-dark border border-white/10 text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition"></textarea>
+                </div>
+                <button type="submit"
+                    class="w-full py-4 rounded-full bg-primary text-background-dark font-bold text-lg hover:bg-primary/90 transition active:scale-[.99]">
+                    Enviar Demanda
+                </button>
+                <p id="form-status" class="text-center text-sm text-primary hidden">Recebemos sua demanda. Em breve
+                    entraremos em contato.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ============================================================
          RODAPÉ
          ============================================================ -->
     <footer class="border-t border-white/10 bg-surface-darker">
@@ -351,13 +400,15 @@
             const navHtml = [...order.keys()]
                 .map(cat => `<a href="#${slugify(cat)}" class="hover:text-primary transition-colors">${cat}</a>`)
                 .join('');
-            document.getElementById('category-nav').innerHTML = navHtml;
+            document.getElementById('category-nav').innerHTML =
+                navHtml + '<a href="#contato" class="hover:text-primary transition-colors">Contato</a>';
 
             // Navegação mobile: chips roláveis
             const mobileNavHtml = [...order.keys()]
                 .map(cat => `<a href="#${slugify(cat)}" class="shrink-0 px-4 py-1.5 rounded-full border border-white/10 text-sm text-white/80 whitespace-nowrap hover:border-primary/50 hover:text-primary transition-colors">${cat}</a>`)
                 .join('');
-            document.getElementById('category-nav-mobile').innerHTML = mobileNavHtml;
+            document.getElementById('category-nav-mobile').innerHTML =
+                mobileNavHtml + '<a href="#contato" class="shrink-0 px-4 py-1.5 rounded-full border border-primary/30 text-primary text-sm whitespace-nowrap hover:bg-primary/10 transition-colors">Contato</a>';
         }
 
         /* Busca em tempo real (ignora acentos e maiúsculas) */
@@ -389,6 +440,47 @@
             const search = document.getElementById('hub-search');
             if (search) {
                 search.addEventListener('input', () => filterHub(search.value));
+            }
+
+            /* Envio do formulário de contato via Netlify Function (Postgres) */
+            const contactForm = document.getElementById('contact-form');
+            const formStatus = document.getElementById('form-status');
+            if (contactForm && formStatus) {
+                contactForm.addEventListener('submit', async (event) => {
+                    event.preventDefault();
+                    const submitButton = contactForm.querySelector('button[type="submit"]');
+                    const originalButtonText = submitButton.innerText;
+                    submitButton.disabled = true;
+                    submitButton.innerText = 'Enviando...';
+                    formStatus.classList.add('hidden');
+
+                    const data = Object.fromEntries(new FormData(contactForm).entries());
+
+                    try {
+                        const response = await fetch('/.netlify/functions/submit-lead', {
+                            method: 'POST',
+                            body: JSON.stringify(data),
+                            headers: { 'Content-Type': 'application/json' }
+                        });
+                        if (response.ok) {
+                            formStatus.classList.remove('hidden');
+                            formStatus.className = 'text-center text-sm text-primary mt-4 font-bold';
+                            formStatus.innerHTML = '<span class="material-symbols-outlined align-middle mr-1">check_circle</span> Mensagem enviada com sucesso!';
+                            contactForm.reset();
+                        } else {
+                            let msg = 'Houve um erro ao enviar.';
+                            try { msg = (await response.json()).message || msg; } catch (e) { /* corpo não-JSON */ }
+                            throw new Error(msg);
+                        }
+                    } catch (error) {
+                        formStatus.classList.remove('hidden');
+                        formStatus.className = 'text-center text-sm text-red-400 mt-4 font-bold';
+                        formStatus.innerHTML = '<span class="material-symbols-outlined align-middle mr-1">error</span> Erro ao enviar: ' + error.message;
+                    } finally {
+                        submitButton.disabled = false;
+                        submitButton.innerText = originalButtonText;
+                    }
+                });
             }
         });
     </script>
