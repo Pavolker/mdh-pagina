@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="dark" lang="pt-BR">
+<html lang="pt-BR">
 
 <head>
     <meta charset="utf-8" />
@@ -9,7 +9,7 @@
         content="Hub do ecossistema MDH: editora, consultoria, conhecimento e ferramentas de IA em um só lugar." />
     <link rel="icon" type="image/svg+xml"
         href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%23112218'/%3E%3Cpath%20d='M7%2023.5%20L16%207%20L25%2023.5%20L21.6%2023.5%20L16%2012.4%20L10.4%2023.5%20Z'%20fill='%2330e87a'/%3E%3C/svg%3E" />
-    <meta name="theme-color" content="#112218" />
+    <meta name="theme-color" content="#faf8f4" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="MDH — Ecossistema de Inteligência Aplicada" />
     <meta property="og:description"
@@ -33,11 +33,15 @@
             theme: {
                 extend: {
                     colors: {
-                        "primary": "#30e87a",
+                        "primary": "#15803d",
                         "background-light": "#f6f8f7",
-                        "background-dark": "#112218",
-                        "surface-dark": "#1a3324",
-                        "surface-darker": "#0d1a12"
+                        "ink": "#1c1917",
+                        "ink-muted": "#6b6257",
+                        "ink-faint": "#988f81",
+                        "line": "#e6e0d3",
+                        "background-dark": "#faf8f4",
+                        "surface-dark": "#ffffff",
+                        "surface-darker": "#f1ede5"
                     },
                     fontFamily: {
                         "display": ["Spline Sans", "sans-serif"],
@@ -69,8 +73,8 @@
 
         a.hub-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .7);
-            border-color: rgba(48, 232, 122, .5);
+            box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .14);
+            border-color: rgba(21, 128, 61, .5);
         }
 
         /* Esconde a barra de rolagem horizontal (chips) */
@@ -85,21 +89,21 @@
     </style>
 </head>
 
-<body class="bg-background-dark text-white font-display overflow-x-hidden antialiased">
+<body class="bg-background-dark text-ink font-display overflow-x-hidden antialiased">
     <!-- ============================================================
          CABEÇALHO
          ============================================================ -->
-    <header class="sticky top-0 z-50 w-full border-b border-white/10 bg-background-dark/80 backdrop-blur-md">
+    <header class="sticky top-0 z-50 w-full border-b border-line bg-background-dark/80 backdrop-blur-md">
         <div class="flex items-center justify-between px-6 py-4 max-w-[1280px] mx-auto gap-4">
             <div class="flex items-center gap-3 min-w-0">
                 <img src="mdh.gif" alt="MDH Logo" class="h-10 w-auto shrink-0" />
                 <div class="leading-tight">
-                    <p class="text-white font-bold text-lg md:text-xl tracking-tight truncate">MDH</p>
-                    <p class="text-white/50 text-[11px] md:text-xs truncate">Inteligência Aplicada</p>
+                    <p class="text-ink font-bold text-lg md:text-xl tracking-tight truncate">MDH</p>
+                    <p class="text-ink-muted text-[11px] md:text-xs truncate">Inteligência Aplicada</p>
                 </div>
             </div>
 
-            <nav id="category-nav" class="hidden lg:flex items-center gap-6 text-sm text-white/80">
+            <nav id="category-nav" class="hidden lg:flex items-center gap-6 text-sm text-ink">
                 <!-- preenchido por JS -->
             </nav>
 
@@ -116,17 +120,17 @@
          ============================================================ -->
     <section class="relative overflow-hidden">
         <div class="absolute inset-0 z-0 opacity-50"
-            style="background-image: radial-gradient(circle at 50% 0%, #1a3324 0%, #112218 70%);"></div>
+            style="background-image: radial-gradient(circle at 50% 0%, #f1ede5 0%, #faf8f4 70%);"></div>
         <div class="relative z-10 max-w-4xl mx-auto text-center px-4 md:px-10 py-16 md:py-24 flex flex-col gap-6 items-center">
             <span
                 class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium">
                 <span class="material-symbols-outlined text-base">hub</span>
                 Ecossistema MDH
             </span>
-            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.1] text-transparent bg-clip-text bg-gradient-to-br from-white via-white to-white/50">
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.1] text-transparent bg-clip-text bg-gradient-to-br from-ink via-ink to-ink-faint">
                 Editora, Consultoria e<br class="hidden sm:block" /> Conhecimento em um só lugar
             </h1>
-            <p class="text-lg md:text-xl text-white/60 max-w-2xl font-light leading-relaxed">
+            <p class="text-lg md:text-xl text-ink-muted max-w-2xl font-light leading-relaxed">
                 Explore os três eixos da MDH e acesse as ferramentas de IA que ampliam a inteligência de pessoas e
                 organizações.
             </p>
@@ -138,10 +142,10 @@
          ============================================================ -->
     <div class="max-w-[1280px] mx-auto px-4 md:px-10 pt-6">
         <div class="relative max-w-md mx-auto">
-            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-white/40">search</span>
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-ink-faint">search</span>
             <input id="hub-search" type="text" placeholder="Buscar eixos, ferramentas…"
                 autocomplete="off"
-                class="w-full pl-12 pr-4 py-3 rounded-full bg-surface-dark border border-white/10 text-white placeholder-white/40 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition" />
+                class="w-full pl-12 pr-4 py-3 rounded-full bg-surface-dark border border-line text-ink placeholder-white/40 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition" />
         </div>
     </div>
 
@@ -152,7 +156,7 @@
         <!-- seções injetadas por JS -->
     </main>
     <div id="hub-empty"
-        class="hidden max-w-[1280px] mx-auto px-4 md:px-10 pb-24 text-center text-white/50">
+        class="hidden max-w-[1280px] mx-auto px-4 md:px-10 pb-24 text-center text-ink-muted">
         Nenhuma página encontrada para a sua busca.
     </div>
 
@@ -160,29 +164,29 @@
          CONTATO
          ============================================================ -->
     <section id="contato" class="scroll-mt-24 max-w-4xl mx-auto px-4 md:px-10 pb-24">
-        <div class="bg-surface-dark rounded-lg p-8 md:p-12 border border-white/10">
+        <div class="bg-surface-dark rounded-lg p-8 md:p-12 border border-line">
             <div class="text-center mb-8">
-                <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">Fale com a MDH</h2>
-                <p class="text-white/60 max-w-lg mx-auto">Registre seu interesse em nossas soluções ou envie uma
+                <h2 class="text-2xl md:text-3xl font-bold text-ink mb-3">Fale com a MDH</h2>
+                <p class="text-ink-muted max-w-lg mx-auto">Registre seu interesse em nossas soluções ou envie uma
                     demanda específica. Nossa equipe entrará em contato.</p>
             </div>
             <form id="contact-form" class="space-y-5">
                 <div class="grid md:grid-cols-2 gap-5">
                     <div class="flex flex-col gap-2">
-                        <label class="text-sm font-medium text-white/80" for="lead-nome">Nome Completo</label>
+                        <label class="text-sm font-medium text-ink" for="lead-nome">Nome Completo</label>
                         <input id="lead-nome" name="nome" type="text" required placeholder="Seu nome"
-                            class="w-full px-5 py-3 rounded-full bg-background-dark border border-white/10 text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition" />
+                            class="w-full px-5 py-3 rounded-full bg-background-dark border border-line text-ink placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition" />
                     </div>
                     <div class="flex flex-col gap-2">
-                        <label class="text-sm font-medium text-white/80" for="lead-email">Email Corporativo</label>
+                        <label class="text-sm font-medium text-ink" for="lead-email">Email Corporativo</label>
                         <input id="lead-email" name="email" type="email" required placeholder="seu@email.com"
-                            class="w-full px-5 py-3 rounded-full bg-background-dark border border-white/10 text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition" />
+                            class="w-full px-5 py-3 rounded-full bg-background-dark border border-line text-ink placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition" />
                     </div>
                 </div>
                 <div class="flex flex-col gap-2">
-                    <label class="text-sm font-medium text-white/80" for="lead-interesse">Área de Interesse</label>
+                    <label class="text-sm font-medium text-ink" for="lead-interesse">Área de Interesse</label>
                     <select id="lead-interesse" name="interesse"
-                        class="w-full px-5 py-3 rounded-full bg-background-dark border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition">
+                        class="w-full px-5 py-3 rounded-full bg-background-dark border border-line text-ink focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition">
                         <option value="Editora">Editora</option>
                         <option value="Consultoria">Consultoria</option>
                         <option value="Conhecimento">Conhecimento</option>
@@ -191,13 +195,13 @@
                     </select>
                 </div>
                 <div class="flex flex-col gap-2">
-                    <label class="text-sm font-medium text-white/80" for="lead-demanda">Sua Demanda</label>
+                    <label class="text-sm font-medium text-ink" for="lead-demanda">Sua Demanda</label>
                     <textarea id="lead-demanda" name="demanda" rows="4" required
                         placeholder="Descreva brevemente como podemos ajudar..."
-                        class="w-full px-5 py-3 rounded-lg bg-background-dark border border-white/10 text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition"></textarea>
+                        class="w-full px-5 py-3 rounded-lg bg-background-dark border border-line text-ink placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition"></textarea>
                 </div>
                 <button type="submit"
-                    class="w-full py-4 rounded-full bg-primary text-background-dark font-bold text-lg hover:bg-primary/90 transition active:scale-[.99]">
+                    class="w-full py-4 rounded-full bg-primary text-white font-bold text-lg hover:bg-primary/90 transition active:scale-[.99]">
                     Enviar Demanda
                 </button>
                 <p id="form-status" class="text-center text-sm text-primary hidden">Recebemos sua demanda. Em breve
@@ -209,14 +213,14 @@
     <!-- ============================================================
          RODAPÉ
          ============================================================ -->
-    <footer class="border-t border-white/10 bg-surface-darker">
+    <footer class="border-t border-line bg-surface-darker">
         <div class="max-w-[1280px] mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-3">
                 <img src="mdh.gif" alt="MDH Logo" class="h-8 w-auto" />
-                <p class="text-white/50 text-sm">© 2026 MDH Intelligence. Todos os direitos reservados.</p>
+                <p class="text-ink-muted text-sm">© 2026 MDH Intelligence. Todos os direitos reservados.</p>
             </div>
             <a href="mailto:contato@mdh-hability.com"
-                class="inline-flex items-center gap-2 text-sm text-white/70 hover:text-primary transition-colors">
+                class="inline-flex items-center gap-2 text-sm text-ink-muted hover:text-primary transition-colors">
                 <span class="material-symbols-outlined text-base">mail</span>
                 contato@mdh-hability.com
             </a>
@@ -293,11 +297,11 @@
                     </div>
                     <div class="flex-1 space-y-3">
                         <div class="flex items-center gap-3 flex-wrap">
-                            <h3 class="text-2xl md:text-3xl font-bold text-white group-hover:text-primary transition-colors">${eixo.title}</h3>
+                            <h3 class="text-2xl md:text-3xl font-bold text-ink group-hover:text-primary transition-colors">${eixo.title}</h3>
                             <span class="px-2.5 py-0.5 rounded-full bg-primary/15 text-primary text-xs font-semibold">Eixo central</span>
                         </div>
-                        ${eixo.tagline ? `<p class="text-white/70">${eixo.tagline}</p>` : ''}
-                        <p class="text-white/50 text-sm leading-relaxed max-w-3xl">${eixo.description}</p>
+                        ${eixo.tagline ? `<p class="text-ink-muted">${eixo.tagline}</p>` : ''}
+                        <p class="text-ink-muted text-sm leading-relaxed max-w-3xl">${eixo.description}</p>
                         <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
                             Acessar
                             <span class="material-symbols-outlined text-base transition-transform group-hover:translate-x-1">arrow_forward</span>
@@ -310,17 +314,17 @@
             if (eixo.soon) {
                 return `
                     <div data-search="${eixoSearchText(eixo)}"
-                         class="hub-card flex flex-col gap-4 p-6 rounded-lg border border-white/10 bg-surface-dark/60">
+                         class="hub-card flex flex-col gap-4 p-6 rounded-lg border border-line bg-surface-dark/60">
                         <div class="flex items-start justify-between gap-3">
                             <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 text-primary border border-primary/20">
                                 <span class="material-symbols-outlined text-2xl">${eixo.icon}</span>
                             </span>
-                            <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/60 text-xs font-semibold">Em breve</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-ink/10 text-ink-muted text-xs font-semibold">Em breve</span>
                         </div>
                         <div class="space-y-2">
-                            <h3 class="text-lg font-bold text-white">${eixo.title}</h3>
-                            ${eixo.tagline ? `<p class="text-sm text-white/60">${eixo.tagline}</p>` : ''}
-                            <p class="text-sm text-white/40 leading-relaxed">${eixo.description}</p>
+                            <h3 class="text-lg font-bold text-ink">${eixo.title}</h3>
+                            ${eixo.tagline ? `<p class="text-sm text-ink-muted">${eixo.tagline}</p>` : ''}
+                            <p class="text-sm text-ink-faint leading-relaxed">${eixo.description}</p>
                         </div>
                     </div>`;
             }
@@ -329,17 +333,17 @@
                 return `
                     <a href="${eixo.url}" target="_blank" rel="noopener"
                        data-search="${eixoSearchText(eixo)}"
-                       class="hub-card group flex flex-col gap-4 p-6 rounded-lg border border-white/10 bg-surface-dark/60 hover:bg-surface-dark no-underline">
+                       class="hub-card group flex flex-col gap-4 p-6 rounded-lg border border-line bg-surface-dark/60 hover:bg-surface-dark no-underline">
                         <div class="flex items-start justify-between gap-3">
                             <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 text-primary border border-primary/20">
                                 <span class="material-symbols-outlined text-2xl">${eixo.icon}</span>
                             </span>
-                            <span class="material-symbols-outlined text-white/30 group-hover:text-primary transition-colors">open_in_new</span>
+                            <span class="material-symbols-outlined text-ink-faint group-hover:text-primary transition-colors">open_in_new</span>
                         </div>
                         <div class="space-y-2">
-                            <h3 class="text-lg font-bold text-white group-hover:text-primary transition-colors">${eixo.title}</h3>
-                            ${eixo.tagline ? `<p class="text-sm text-white/60">${eixo.tagline}</p>` : ''}
-                            ${eixo.description ? `<p class="text-sm text-white/40 leading-relaxed">${eixo.description}</p>` : ''}
+                            <h3 class="text-lg font-bold text-ink group-hover:text-primary transition-colors">${eixo.title}</h3>
+                            ${eixo.tagline ? `<p class="text-sm text-ink-muted">${eixo.tagline}</p>` : ''}
+                            ${eixo.description ? `<p class="text-sm text-ink-faint leading-relaxed">${eixo.description}</p>` : ''}
                         </div>
                         <span class="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
                             Acessar
@@ -350,22 +354,22 @@
 
             const chips = (eixo.subitems || []).map(s => `
                 <a href="${s.url}" target="_blank" rel="noopener"
-                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/10 text-sm text-white/80 hover:border-primary/50 hover:text-primary transition-colors no-underline">
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-line text-sm text-ink hover:border-primary/50 hover:text-primary transition-colors no-underline">
                     <span class="material-symbols-outlined text-base">${s.icon}</span>${s.label}
                 </a>`).join('');
 
             return `
                 <div data-search="${eixoSearchText(eixo)}"
-                     class="hub-card flex flex-col gap-4 p-6 rounded-lg border border-white/10 bg-surface-dark/60">
+                     class="hub-card flex flex-col gap-4 p-6 rounded-lg border border-line bg-surface-dark/60">
                     <div class="flex items-start justify-between gap-3">
                         <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 text-primary border border-primary/20">
                             <span class="material-symbols-outlined text-2xl">${eixo.icon}</span>
                         </span>
                     </div>
                     <div class="space-y-2">
-                        <h3 class="text-lg font-bold text-white">${eixo.title}</h3>
-                        ${eixo.tagline ? `<p class="text-sm text-white/60">${eixo.tagline}</p>` : ''}
-                        ${eixo.description ? `<p class="text-sm text-white/40 leading-relaxed">${eixo.description}</p>` : ''}
+                        <h3 class="text-lg font-bold text-ink">${eixo.title}</h3>
+                        ${eixo.tagline ? `<p class="text-sm text-ink-muted">${eixo.tagline}</p>` : ''}
+                        ${eixo.description ? `<p class="text-sm text-ink-faint leading-relaxed">${eixo.description}</p>` : ''}
                     </div>
                     ${chips ? `<div class="mt-auto flex flex-wrap gap-2 pt-2">${chips}</div>` : ''}
                 </div>`;
@@ -375,16 +379,16 @@
             return `
                 <a href="${tool.url}" target="_blank" rel="noopener"
                    data-search="Ferramentas ${tool.title} ${tool.description}"
-                   class="hub-card group flex flex-col gap-4 p-6 rounded-lg border border-white/10 bg-surface-dark/60 hover:bg-surface-dark no-underline">
+                   class="hub-card group flex flex-col gap-4 p-6 rounded-lg border border-line bg-surface-dark/60 hover:bg-surface-dark no-underline">
                     <div class="flex items-start justify-between gap-3">
                         <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 text-primary border border-primary/20">
                             <span class="material-symbols-outlined text-2xl">${tool.icon}</span>
                         </span>
-                        <span class="material-symbols-outlined text-white/30 group-hover:text-primary transition-colors">open_in_new</span>
+                        <span class="material-symbols-outlined text-ink-faint group-hover:text-primary transition-colors">open_in_new</span>
                     </div>
                     <div class="space-y-2">
-                        <h3 class="text-lg font-bold text-white group-hover:text-primary transition-colors">${tool.title}</h3>
-                        <p class="text-sm text-white/60 leading-relaxed">${tool.description}</p>
+                        <h3 class="text-lg font-bold text-ink group-hover:text-primary transition-colors">${tool.title}</h3>
+                        <p class="text-sm text-ink-muted leading-relaxed">${tool.description}</p>
                     </div>
                     <span class="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
                         Acessar
@@ -400,7 +404,7 @@
             const eixosHtml = `
                 <section id="eixos" class="scroll-mt-24">
                     <div class="flex items-center gap-3 mb-8">
-                        <h2 class="text-2xl md:text-3xl font-bold text-white">Eixos da MDH</h2>
+                        <h2 class="text-2xl md:text-3xl font-bold text-ink">Eixos da MDH</h2>
                     </div>
                     ${buildFeaturedCard(featured)}
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
@@ -411,8 +415,8 @@
             const ferramentasHtml = `
                 <section id="ferramentas" class="scroll-mt-24">
                     <div class="flex items-center gap-3 mb-8">
-                        <h2 class="text-2xl md:text-3xl font-bold text-white">Ferramentas de IA</h2>
-                        <span class="text-sm text-white/40">${FERRAMENTAS.length}</span>
+                        <h2 class="text-2xl md:text-3xl font-bold text-ink">Ferramentas de IA</h2>
+                        <span class="text-sm text-ink-faint">${FERRAMENTAS.length}</span>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                         ${FERRAMENTAS.map(buildFerramentaCard).join('')}
@@ -429,7 +433,7 @@
             document.getElementById('category-nav').innerHTML =
                 navItems.map(n => `<a href="${n.href}" class="hover:text-primary transition-colors">${n.label}</a>`).join('');
             document.getElementById('category-nav-mobile').innerHTML =
-                navItems.map(n => `<a href="${n.href}" class="shrink-0 px-4 py-1.5 rounded-full border border-white/10 text-sm text-white/80 whitespace-nowrap hover:border-primary/50 hover:text-primary transition-colors">${n.label}</a>`).join('');
+                navItems.map(n => `<a href="${n.href}" class="shrink-0 px-4 py-1.5 rounded-full border border-line text-sm text-ink whitespace-nowrap hover:border-primary/50 hover:text-primary transition-colors">${n.label}</a>`).join('');
         }
 
         /* Busca em tempo real (ignora acentos e maiúsculas) */
