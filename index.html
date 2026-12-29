@@ -294,7 +294,8 @@
             { title: "ZDP-IA", url: "https://zdp-ia.netlify.app/", description: "Compara as habilidades humanas com as das principais IAs do mundo.", icon: "compare_arrows" }
         ];
 
-        /* Vitrine: destaque rotativo (marketing/venda) */
+        /* Vitrine: destaque rotativo (marketing/venda). Item com "capa" = livro/ebook;
+           item com "icon" = curso/palestra/app/serviço (tile com ícone). */
         const VITRINE = [
             { tipo: "Ebook", titulo: "Liderança Centauro", desc: "Como liderar com sucesso em ambientes híbridos que integram humanos e agentes de IA.", url: "https://pavolker.github.io/biblioteca-centauro/", cta: "Ler o ebook", capa: "https://pavolker.github.io/biblioteca-centauro/covers/cover_5.png" },
             { tipo: "Ebook", titulo: "Competências de um Time Centauro", desc: "As habilidades essenciais para colaborar com a inteligência artificial.", url: "https://pavolker.github.io/biblioteca-centauro/", cta: "Ler o ebook", capa: "https://pavolker.github.io/biblioteca-centauro/covers/cover_15.png" },
@@ -309,7 +310,24 @@
             { tipo: "Livro", titulo: "Manual Avançado para Mentirosos", desc: "A mentira como fenômeno psicológico, social e existencial.", url: "https://portal-mdh-production.up.railway.app", cta: "Ver no catálogo", capa: "capas/manual_mentira.png" },
             { tipo: "Livro", titulo: "Sistema Humano de Interrogação", desc: "As sete perguntas fundamentais sobre conhecimento, realidade e consciência.", url: "https://portal-mdh-production.up.railway.app", cta: "Ver no catálogo", capa: "capas/sistema_humano_de_interrogacao.png" },
             { tipo: "Clássico", titulo: "Sobre as Hipóteses que Servem de Base à Geometria", desc: "Bernhard Riemann — a aula que abriu caminho para a relatividade geral.", url: "https://portal-mdh-production.up.railway.app", cta: "Ver no catálogo", capa: "capas/reimann_ccc.png" },
-            { tipo: "Clássico", titulo: "A Invenção Matemática", desc: "Henri Poincaré — como nascem as ideias na mente do matemático.", url: "https://portal-mdh-production.up.railway.app", cta: "Ver no catálogo", capa: "capas/poincare_ccc.png" }
+            { tipo: "Clássico", titulo: "A Invenção Matemática", desc: "Henri Poincaré — como nascem as ideias na mente do matemático.", url: "https://portal-mdh-production.up.railway.app", cta: "Ver no catálogo", capa: "capas/poincare_ccc.png" },
+            { tipo: "Curso", titulo: "Estratégia das Perguntas", desc: "Oficina de 16h para dominar a arte de fazer as perguntas certas e destravar a inovação.", url: "https://pavolker.github.io/academia-mdh/#oficinas", cta: "Ver o curso", icon: "construction" },
+            { tipo: "Curso", titulo: "Design de Times Centauro", desc: "Oficina prática para integrar humanos e agentes de IA e maximizar a colaboração.", url: "https://pavolker.github.io/academia-mdh/#oficinas", cta: "Ver o curso", icon: "groups" },
+            { tipo: "Curso", titulo: "Autoconhecimento Ativo e Vantagem Ética", desc: "Desenvolva autoconhecimento e ética para liderar com consciência na era da IA.", url: "https://pavolker.github.io/academia-mdh/#oficinas", cta: "Ver o curso", icon: "self_improvement" },
+            { tipo: "Palestra", titulo: "Liderança Centauro: o futuro das equipes", desc: "Palestra de 2h para inspirar líderes e gestores na era da inteligência artificial.", url: "https://pavolker.github.io/academia-mdh/#palestras", cta: "Agendar palestra", icon: "campaign" },
+            { tipo: "Palestra", titulo: "Desafios do Questionamento", desc: "A arte de fazer as perguntas certas para transformar decisões e inovação.", url: "https://pavolker.github.io/academia-mdh/#palestras", cta: "Agendar palestra", icon: "help" },
+            { tipo: "Palestra", titulo: "A Revolução do Capital Humano", desc: "Gestão do conhecimento e do capital humano na era da inteligência artificial.", url: "https://pavolker.github.io/academia-mdh/#palestras", cta: "Agendar palestra", icon: "groups" },
+            { tipo: "Palestra", titulo: "Sustentabilidade Ética na Gestão de IA", desc: "Ética, governança e responsabilidade na implementação de agentes de IA.", url: "https://pavolker.github.io/academia-mdh/#palestras", cta: "Agendar palestra", icon: "eco" },
+            { tipo: "App", titulo: "Detecta IA", desc: "Descubra em segundos se um texto foi escrito por um humano ou por IA.", url: "https://detecta-ia.netlify.app/", cta: "Abrir o app", icon: "fingerprint" },
+            { tipo: "App", titulo: "ComTesta", desc: "Teste suas ideias e decisões antes de colocá-las em prática — com análise crítica da IA.", url: "https://comtesta.netlify.app/", cta: "Abrir o app", icon: "fact_check" },
+            { tipo: "App", titulo: "ZDP-IA", desc: "Veja onde a IA já superou o ser humano e prepare sua estratégia.", url: "https://zdp-ia.netlify.app/", cta: "Abrir o app", icon: "compare_arrows" },
+            { tipo: "App", titulo: "Competência IA", desc: "Avalie seu nível de domínio das habilidades essenciais para trabalhar com IA.", url: "https://competencia-ia.netlify.app/", cta: "Abrir o app", icon: "workspace_premium" },
+            { tipo: "App", titulo: "Custo do Amanhã", desc: "Quanto custa não agir? Simule o preço de adiar a tecnologia e a inovação.", url: "https://custo-amanha.netlify.app/", cta: "Abrir o app", icon: "savings" },
+            { tipo: "App", titulo: "Agente RAG", desc: "Faça perguntas sobre documentos e textos longos e encontre contradições.", url: "https://agente-rag.netlify.app/", cta: "Abrir o app", icon: "find_in_page" },
+            { tipo: "App", titulo: "IA-Conselho", desc: "Ajuda grupos e colegiados a decidir com uma “visão de fora” apoiada por IA.", url: "https://ia-conselho.netlify.app/", cta: "Abrir o app", icon: "groups" },
+            { tipo: "App", titulo: "Decisão Invertida", desc: "Veja como seriam os resultados se decisões passadas tivessem sido diferentes.", url: "https://decisao-invertida.netlify.app/", cta: "Abrir o app", icon: "history" },
+            { tipo: "Serviço", titulo: "Transformação Estratégica com Times Centauro", desc: "Sua organização pronta para a era da IA: diagnóstico, planejamento e times híbridos.", url: "https://pavolker.github.io/academia-mdh/#consultoria", cta: "Conhecer a consultoria", icon: "handshake" },
+            { tipo: "Serviço", titulo: "Mentoria Liderança Centauro", desc: "40 horas de acompanhamento 1:1 para liderar equipes híbridas com confiança.", url: "https://pavolker.github.io/academia-mdh/#mentorias", cta: "Quero uma mentoria", icon: "diversity_3" }
         ];
 
         let vitrineIndex = -1;
@@ -322,6 +340,12 @@
 
         function renderVitrine() {
             const item = pickVitrine();
+            const visual = item.capa
+                ? `<img src="${item.capa}" alt="${item.titulo}"
+                       class="w-40 md:w-44 h-auto rounded-md shadow-2xl border border-line bg-white object-cover" />`
+                : `<div class="w-40 md:w-44 aspect-[3/4] rounded-md shadow-2xl border border-primary/20 bg-primary/10 flex items-center justify-center">
+                       <span class="material-symbols-outlined text-7xl text-primary">${item.icon}</span>
+                   </div>`;
             document.getElementById('vitrine').innerHTML = `
                 <div class="relative rounded-lg border border-primary/30 bg-surface-dark shadow-xl p-6 md:p-8 flex flex-col gap-5 h-full overflow-hidden">
                     <div class="absolute top-0 left-0 right-0 h-1.5 bg-primary"></div>
@@ -337,10 +361,7 @@
                         </button>
                     </div>
                     <div class="flex-1 flex flex-col sm:flex-row gap-6 items-start">
-                        <div class="shrink-0 self-center sm:self-start">
-                            <img src="${item.capa}" alt="${item.titulo}"
-                                class="w-40 md:w-44 h-auto rounded-md shadow-2xl border border-line bg-white object-cover" />
-                        </div>
+                        <div class="shrink-0 self-center sm:self-start">${visual}</div>
                         <div class="flex-1 flex flex-col gap-3 min-w-0">
                             <span class="self-start px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">${item.tipo}</span>
                             <h2 class="text-xl md:text-2xl font-extrabold leading-tight text-ink">${item.titulo}</h2>
@@ -353,7 +374,16 @@
                         </div>
                     </div>
                 </div>`;
-            document.getElementById('vitrine-shuffle').addEventListener('click', renderVitrine);
+            document.getElementById('vitrine-shuffle').addEventListener('click', () => {
+                renderVitrine();
+                startVitrineAutoRotate();
+            });
+        }
+
+        let vitrineTimer = null;
+        function startVitrineAutoRotate() {
+            if (vitrineTimer) clearInterval(vitrineTimer);
+            vitrineTimer = setInterval(renderVitrine, 7000);
         }
 
         /* =====================================================================
@@ -541,6 +571,13 @@
         document.addEventListener('DOMContentLoaded', () => {
             renderHub();
             renderVitrine();
+            startVitrineAutoRotate();
+
+            // Pausa a rotação quando o usuário passa o mouse sobre a vitrine
+            const vitrineEl = document.getElementById('vitrine');
+            vitrineEl.addEventListener('mouseenter', () => { if (vitrineTimer) clearInterval(vitrineTimer); });
+            vitrineEl.addEventListener('mouseleave', startVitrineAutoRotate);
+
             const search = document.getElementById('hub-search');
             if (search) {
                 search.addEventListener('input', () => filterHub(search.value));
