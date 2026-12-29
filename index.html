@@ -6,20 +6,20 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>MDH — Ecossistema de Inteligência Aplicada</title>
     <meta name="description"
-        content="Hub do ecossistema MDH: acesso a todas as ferramentas, plataformas e conteúdos da MDH em um só lugar." />
+        content="Hub do ecossistema MDH: editora, consultoria, conhecimento e ferramentas de IA em um só lugar." />
     <link rel="icon" type="image/svg+xml"
         href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%23112218'/%3E%3Cpath%20d='M7%2023.5%20L16%207%20L25%2023.5%20L21.6%2023.5%20L16%2012.4%20L10.4%2023.5%20Z'%20fill='%2330e87a'/%3E%3C/svg%3E" />
     <meta name="theme-color" content="#112218" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="MDH — Ecossistema de Inteligência Aplicada" />
     <meta property="og:description"
-        content="Hub do ecossistema MDH: acesso a todas as ferramentas, plataformas e conteúdos da MDH em um só lugar." />
+        content="Hub do ecossistema MDH: editora, consultoria, conhecimento e ferramentas de IA em um só lugar." />
     <meta property="og:url" content="https://mdh-hability.com/" />
     <meta property="og:image" content="https://mdh-hability.com/centauro.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="MDH — Ecossistema de Inteligência Aplicada" />
     <meta name="twitter:description"
-        content="Hub do ecossistema MDH: acesso a todas as ferramentas, plataformas e conteúdos da MDH em um só lugar." />
+        content="Hub do ecossistema MDH: editora, consultoria, conhecimento e ferramentas de IA em um só lugar." />
     <meta name="twitter:image" content="https://mdh-hability.com/centauro.png" />
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700;800&display=swap"
@@ -62,23 +62,18 @@
             font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
         }
 
-        /* Cursor padrão de link em todo o card */
-        .hub-card {
-            cursor: pointer;
-        }
-
-        /* Brilho sutil no hover */
+        /* Cards clicáveis */
         .hub-card {
             transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
         }
 
-        .hub-card:hover {
+        a.hub-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .7);
             border-color: rgba(48, 232, 122, .5);
         }
 
-        /* Esconde a barra de rolagem horizontal (chips de categorias) */
+        /* Esconde a barra de rolagem horizontal (chips) */
         .hide-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -110,7 +105,7 @@
 
             <img src="centauro.gif" alt="Centauro Logo" class="h-10 w-auto shrink-0 hidden sm:block" />
         </div>
-        <!-- Navegação por categoria (somente mobile/tablet) -->
+        <!-- Navegação por seção (somente mobile/tablet) -->
         <nav id="category-nav-mobile" class="lg:hidden flex gap-2 px-6 pb-3 overflow-x-auto hide-scrollbar">
             <!-- chips injetados por JS -->
         </nav>
@@ -129,11 +124,11 @@
                 Ecossistema MDH
             </span>
             <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.1] text-transparent bg-clip-text bg-gradient-to-br from-white via-white to-white/50">
-                Todas as páginas da MDH<br class="hidden sm:block" /> em um só lugar
+                Editora, Consultoria e<br class="hidden sm:block" /> Conhecimento em um só lugar
             </h1>
             <p class="text-lg md:text-xl text-white/60 max-w-2xl font-light leading-relaxed">
-                Acesse as ferramentas, plataformas e conteúdos que compõem o ecossistema MDH.
-                Escolha uma categoria abaixo e navegue.
+                Explore os três eixos da MDH e acesse as ferramentas de IA que ampliam a inteligência de pessoas e
+                organizações.
             </p>
         </div>
     </section>
@@ -144,14 +139,14 @@
     <div class="max-w-[1280px] mx-auto px-4 md:px-10 pt-6">
         <div class="relative max-w-md mx-auto">
             <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-white/40">search</span>
-            <input id="hub-search" type="text" placeholder="Buscar ferramentas, plataformas…"
+            <input id="hub-search" type="text" placeholder="Buscar eixos, ferramentas…"
                 autocomplete="off"
                 class="w-full pl-12 pr-4 py-3 rounded-full bg-surface-dark border border-white/10 text-white placeholder-white/40 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition" />
         </div>
     </div>
 
     <!-- ============================================================
-         HUB DE CARDS (renderizado por JS a partir de HUB_DATA)
+         HUB DE CARDS (renderizado por JS)
          ============================================================ -->
     <main id="hub" class="max-w-[1280px] mx-auto px-4 md:px-10 pb-24 space-y-16">
         <!-- seções injetadas por JS -->
@@ -188,8 +183,9 @@
                     <label class="text-sm font-medium text-white/80" for="lead-interesse">Área de Interesse</label>
                     <select id="lead-interesse" name="interesse"
                         class="w-full px-5 py-3 rounded-full bg-background-dark border border-white/10 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-transparent transition">
-                        <option value="Consultoria Empresarial">Consultoria Empresarial</option>
-                        <option value="Cursos e Treinamentos">Cursos e Treinamentos</option>
+                        <option value="Editora">Editora</option>
+                        <option value="Consultoria">Consultoria</option>
+                        <option value="Conhecimento">Conhecimento</option>
                         <option value="Ferramentas de IA">Ferramentas de IA</option>
                         <option value="Outros">Outros</option>
                     </select>
@@ -217,7 +213,7 @@
         <div class="max-w-[1280px] mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-3">
                 <img src="mdh.gif" alt="MDH Logo" class="h-8 w-auto" />
-                <p class="text-white/50 text-sm">© 2024 MDH Intelligence. Todos os direitos reservados.</p>
+                <p class="text-white/50 text-sm">© 2026 MDH Intelligence. Todos os direitos reservados.</p>
             </div>
             <a href="mailto:contato@mdh-hability.com"
                 class="inline-flex items-center gap-2 text-sm text-white/70 hover:text-primary transition-colors">
@@ -229,133 +225,142 @@
 
     <script>
         /* =====================================================================
-         *  HUB DE PÁGINAS MDH
+         *  EIXOS CENTRAIS DA MDH
          *  ------------------------------------------------------------------
-         *  Para adicionar uma nova página, acrescente um objeto ao array
-         *  HUB_PAGES com:
-         *    - category    : nome da seção em que o card deve aparecer
-         *    - title       : nome exibido no card
-         *    - url         : endereço da página (https://...)
-         *    - description : uma frase curta sobre o que a página faz
-         *    - icon        : nome de um ícone Material Symbols
-         *                    (https://fonts.google.com/icons)
-         *
-         *  A ordem das categorias segue a ordem em que elas aparecem aqui.
+         *  featured : card em destaque (ocupa a largura toda, no topo)
+         *  soon     : ainda sem página (exibe selo "Em breve")
+         *  subitems : lista de links agrupados dentro do card
          * ===================================================================== */
-        const HUB_PAGES = [
-            // ---- Ferramentas de IA ----
+        const EIXOS = [
             {
-                category: "Ferramentas de IA",
-                title: "Detecta IA",
-                url: "https://detecta-ia.netlify.app/",
-                description: "Verifica se um texto foi escrito por um ser humano ou gerado por inteligência artificial.",
-                icon: "fingerprint"
-            },
-            {
-                category: "Ferramentas de IA",
-                title: "Agente RAG",
-                url: "https://agente-rag.netlify.app/",
-                description: "Faça perguntas sobre documentos e textos longos e localize partes importantes e contradições.",
-                icon: "find_in_page"
-            },
-            {
-                category: "Ferramentas de IA",
-                title: "IA-Conselho",
-                url: "https://ia-conselho.netlify.app/",
-                description: "Ajuda grupos e colegiados a tomarem decisões difíceis com uma “visão de fora” apoiada por IA.",
-                icon: "groups"
-            },
-            {
-                category: "Ferramentas de IA",
-                title: "Competência IA",
-                url: "https://competencia-ia.netlify.app/",
-                description: "Avalia seu nível de domínio das habilidades essenciais para trabalhar com inteligência artificial.",
-                icon: "workspace_premium"
-            },
-            {
-                category: "Ferramentas de IA",
-                title: "Custo do Amanhã",
-                url: "https://custo-amanha.netlify.app/",
-                description: "Simula o custo de não agir ou de não investir em tecnologia e inovação hoje.",
-                icon: "savings"
-            },
-            {
-                category: "Ferramentas de IA",
-                title: "Decisão Invertida",
-                url: "https://decisao-invertida.netlify.app/",
-                description: "Mostra como seriam os resultados se decisões passadas tivessem sido diferentes.",
-                icon: "history"
-            },
-            {
-                category: "Ferramentas de IA",
-                title: "ComTesta",
-                url: "https://comtesta.netlify.app/",
-                description: "Analisa ideias e decisões, mostrando se são bem construídas ou se têm falhas de lógica.",
-                icon: "fact_check"
-            },
-            {
-                category: "Ferramentas de IA",
-                title: "ZDP-IA",
-                url: "https://zdp-ia.netlify.app/",
-                description: "Compara as habilidades humanas com as das principais IAs do mundo.",
-                icon: "compare_arrows"
-            },
-
-            // ---- Análise Estratégica ----
-            {
-                category: "Análise Estratégica",
-                title: "Turing",
-                url: "https://ai-centauro.netlify.app/posts/",
-                description: "Análise estratégica de IA: briefings e artigos sobre modelos, agentes e o ecossistema de inteligência artificial.",
-                icon: "insights"
-            },
-
-            // ---- Editora ----
-            {
-                category: "Editora",
-                title: "Editora MDH",
+                title: "Editora",
+                tagline: "Catálogo digital da Editora MDH",
+                description: "Clássicos seminais, filosofia, inteligência artificial, educação e ciências humanas para leitura imediata em PDF.",
                 url: "https://portal-mdh-production.up.railway.app",
-                description: "Catálogo digital da Editora MDH: clássicos seminais, filosofia, IA, educação e ciências humanas em PDF.",
-                icon: "auto_stories"
+                icon: "auto_stories",
+                featured: true
             },
-
-            // ---- Vídeos ----
             {
-                category: "Vídeos",
-                title: "Plataforma de Vídeos MDH",
-                url: "https://mdh-video.netlify.app/",
-                description: "Plataforma de vídeos especializada em inteligência artificial.",
-                icon: "play_circle"
+                title: "Consultoria",
+                tagline: "Transformação de organizações",
+                description: "Diagnóstico, planejamento e implementação de times híbridos humano-IA.",
+                url: "",
+                icon: "handshake",
+                soon: true
             },
+            {
+                title: "Conhecimento",
+                tagline: "Biblioteca, blog, vídeos, cursos e palestras",
+                description: "A base de conhecimento da MDH sobre a era da inteligência artificial.",
+                icon: "school",
+                subitems: [
+                    { label: "Biblioteca Centauro", url: "https://pavolker.github.io/biblioteca-centauro/", icon: "menu_book" },
+                    { label: "Blog Turing", url: "https://ai-centauro.netlify.app/posts/", icon: "article" },
+                    { label: "Vídeos", url: "https://mdh-video.netlify.app/", icon: "play_circle" }
+                ]
+            }
+        ];
+
+        /* Ferramentas de IA (grade de cards menores) */
+        const FERRAMENTAS = [
+            { title: "Detecta IA", url: "https://detecta-ia.netlify.app/", description: "Verifica se um texto foi escrito por um ser humano ou gerado por inteligência artificial.", icon: "fingerprint" },
+            { title: "Agente RAG", url: "https://agente-rag.netlify.app/", description: "Faça perguntas sobre documentos e textos longos e localize partes importantes e contradições.", icon: "find_in_page" },
+            { title: "IA-Conselho", url: "https://ia-conselho.netlify.app/", description: "Ajuda grupos e colegiados a tomarem decisões difíceis com uma “visão de fora” apoiada por IA.", icon: "groups" },
+            { title: "Competência IA", url: "https://competencia-ia.netlify.app/", description: "Avalia seu nível de domínio das habilidades essenciais para trabalhar com inteligência artificial.", icon: "workspace_premium" },
+            { title: "Custo do Amanhã", url: "https://custo-amanha.netlify.app/", description: "Simula o custo de não agir ou de não investir em tecnologia e inovação hoje.", icon: "savings" },
+            { title: "Decisão Invertida", url: "https://decisao-invertida.netlify.app/", description: "Mostra como seriam os resultados se decisões passadas tivessem sido diferentes.", icon: "history" },
+            { title: "ComTesta", url: "https://comtesta.netlify.app/", description: "Analisa ideias e decisões, mostrando se são bem construídas ou se têm falhas de lógica.", icon: "fact_check" },
+            { title: "ZDP-IA", url: "https://zdp-ia.netlify.app/", description: "Compara as habilidades humanas com as das principais IAs do mundo.", icon: "compare_arrows" }
         ];
 
         /* =====================================================================
-         *  RENDERIZAÇÃO — não é necessário editar abaixo
+         *  RENDERIZAÇÃO
          * ===================================================================== */
 
-        function slugify(text) {
-            return text
-                .toLowerCase()
-                .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '')
-                .replace(/[^a-z0-9]+/g, '-')
-                .replace(/(^-|-$)/g, '');
+        function eixoSearchText(eixo) {
+            const subs = (eixo.subitems || []).map(s => s.label).join(' ');
+            return `${eixo.title} ${eixo.tagline || ''} ${eixo.description || ''} ${subs}`;
         }
 
-        function buildCard(page) {
+        function buildFeaturedCard(eixo) {
             return `
-                <a href="${page.url}" target="_blank" rel="noopener"
-                   data-search="${page.category} ${page.title} ${page.description}"
+                <a href="${eixo.url}" target="_blank" rel="noopener"
+                   data-search="${eixoSearchText(eixo)}"
+                   class="hub-card group flex flex-col md:flex-row gap-6 p-8 md:p-10 rounded-lg border border-primary/30 bg-gradient-to-br from-surface-dark to-surface-darker no-underline">
+                    <div class="flex items-center justify-center w-16 h-16 rounded-full bg-primary/15 text-primary border border-primary/30 shrink-0">
+                        <span class="material-symbols-outlined text-3xl">${eixo.icon}</span>
+                    </div>
+                    <div class="flex-1 space-y-3">
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <h3 class="text-2xl md:text-3xl font-bold text-white group-hover:text-primary transition-colors">${eixo.title}</h3>
+                            <span class="px-2.5 py-0.5 rounded-full bg-primary/15 text-primary text-xs font-semibold">Eixo central</span>
+                        </div>
+                        ${eixo.tagline ? `<p class="text-white/70">${eixo.tagline}</p>` : ''}
+                        <p class="text-white/50 text-sm leading-relaxed max-w-3xl">${eixo.description}</p>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                            Acessar
+                            <span class="material-symbols-outlined text-base transition-transform group-hover:translate-x-1">arrow_forward</span>
+                        </span>
+                    </div>
+                </a>`;
+        }
+
+        function buildEixoCard(eixo) {
+            if (eixo.soon) {
+                return `
+                    <div data-search="${eixoSearchText(eixo)}"
+                         class="hub-card flex flex-col gap-4 p-6 rounded-lg border border-white/10 bg-surface-dark/60">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 text-primary border border-primary/20">
+                                <span class="material-symbols-outlined text-2xl">${eixo.icon}</span>
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/60 text-xs font-semibold">Em breve</span>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="text-lg font-bold text-white">${eixo.title}</h3>
+                            ${eixo.tagline ? `<p class="text-sm text-white/60">${eixo.tagline}</p>` : ''}
+                            <p class="text-sm text-white/40 leading-relaxed">${eixo.description}</p>
+                        </div>
+                    </div>`;
+            }
+
+            const chips = (eixo.subitems || []).map(s => `
+                <a href="${s.url}" target="_blank" rel="noopener"
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/10 text-sm text-white/80 hover:border-primary/50 hover:text-primary transition-colors no-underline">
+                    <span class="material-symbols-outlined text-base">${s.icon}</span>${s.label}
+                </a>`).join('');
+
+            return `
+                <div data-search="${eixoSearchText(eixo)}"
+                     class="hub-card flex flex-col gap-4 p-6 rounded-lg border border-white/10 bg-surface-dark/60">
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 text-primary border border-primary/20">
+                            <span class="material-symbols-outlined text-2xl">${eixo.icon}</span>
+                        </span>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="text-lg font-bold text-white">${eixo.title}</h3>
+                        ${eixo.tagline ? `<p class="text-sm text-white/60">${eixo.tagline}</p>` : ''}
+                        ${eixo.description ? `<p class="text-sm text-white/40 leading-relaxed">${eixo.description}</p>` : ''}
+                    </div>
+                    ${chips ? `<div class="mt-auto flex flex-wrap gap-2 pt-2">${chips}</div>` : ''}
+                </div>`;
+        }
+
+        function buildFerramentaCard(tool) {
+            return `
+                <a href="${tool.url}" target="_blank" rel="noopener"
+                   data-search="Ferramentas ${tool.title} ${tool.description}"
                    class="hub-card group flex flex-col gap-4 p-6 rounded-lg border border-white/10 bg-surface-dark/60 hover:bg-surface-dark no-underline">
                     <div class="flex items-start justify-between gap-3">
                         <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 text-primary border border-primary/20">
-                            <span class="material-symbols-outlined text-2xl">${page.icon}</span>
+                            <span class="material-symbols-outlined text-2xl">${tool.icon}</span>
                         </span>
                         <span class="material-symbols-outlined text-white/30 group-hover:text-primary transition-colors">open_in_new</span>
                     </div>
                     <div class="space-y-2">
-                        <h3 class="text-lg font-bold text-white group-hover:text-primary transition-colors">${page.title}</h3>
-                        <p class="text-sm text-white/60 leading-relaxed">${page.description}</p>
+                        <h3 class="text-lg font-bold text-white group-hover:text-primary transition-colors">${tool.title}</h3>
+                        <p class="text-sm text-white/60 leading-relaxed">${tool.description}</p>
                     </div>
                     <span class="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
                         Acessar
@@ -364,51 +369,43 @@
                 </a>`;
         }
 
-        function buildSection(category, pages) {
-            const id = slugify(category);
-            const cards = pages.map(buildCard).join('');
-            return `
-                <section id="${id}" class="scroll-mt-24">
+        function renderHub() {
+            const featured = EIXOS.find(e => e.featured);
+            const others = EIXOS.filter(e => !e.featured);
+
+            const eixosHtml = `
+                <section id="eixos" class="scroll-mt-24">
                     <div class="flex items-center gap-3 mb-8">
-                        <h2 class="text-2xl md:text-3xl font-bold text-white">${category}</h2>
-                        <span class="text-sm text-white/40">${pages.length}</span>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white">Eixos da MDH</h2>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                        ${cards}
+                    ${buildFeaturedCard(featured)}
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
+                        ${others.map(buildEixoCard).join('')}
                     </div>
                 </section>`;
-        }
 
-        function renderHub() {
-            // Agrupa por categoria preservando a ordem de primeira aparição
-            const grouped = [];
-            const order = new Map();
-            for (const page of HUB_PAGES) {
-                if (!order.has(page.category)) {
-                    order.set(page.category, []);
-                }
-                order.get(page.category).push(page);
-            }
+            const ferramentasHtml = `
+                <section id="ferramentas" class="scroll-mt-24">
+                    <div class="flex items-center gap-3 mb-8">
+                        <h2 class="text-2xl md:text-3xl font-bold text-white">Ferramentas de IA</h2>
+                        <span class="text-sm text-white/40">${FERRAMENTAS.length}</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                        ${FERRAMENTAS.map(buildFerramentaCard).join('')}
+                    </div>
+                </section>`;
 
-            const sectionsHtml = [...order.entries()]
-                .map(([category, pages]) => buildSection(category, pages))
-                .join('');
+            document.getElementById('hub').innerHTML = eixosHtml + ferramentasHtml;
 
-            document.getElementById('hub').innerHTML = sectionsHtml;
-
-            // Navegação do cabeçalho com âncoras para as categorias
-            const navHtml = [...order.keys()]
-                .map(cat => `<a href="#${slugify(cat)}" class="hover:text-primary transition-colors">${cat}</a>`)
-                .join('');
+            const navItems = [
+                { label: 'Eixos', href: '#eixos' },
+                { label: 'Ferramentas', href: '#ferramentas' },
+                { label: 'Contato', href: '#contato' }
+            ];
             document.getElementById('category-nav').innerHTML =
-                navHtml + '<a href="#contato" class="hover:text-primary transition-colors">Contato</a>';
-
-            // Navegação mobile: chips roláveis
-            const mobileNavHtml = [...order.keys()]
-                .map(cat => `<a href="#${slugify(cat)}" class="shrink-0 px-4 py-1.5 rounded-full border border-white/10 text-sm text-white/80 whitespace-nowrap hover:border-primary/50 hover:text-primary transition-colors">${cat}</a>`)
-                .join('');
+                navItems.map(n => `<a href="${n.href}" class="hover:text-primary transition-colors">${n.label}</a>`).join('');
             document.getElementById('category-nav-mobile').innerHTML =
-                mobileNavHtml + '<a href="#contato" class="shrink-0 px-4 py-1.5 rounded-full border border-primary/30 text-primary text-sm whitespace-nowrap hover:bg-primary/10 transition-colors">Contato</a>';
+                navItems.map(n => `<a href="${n.href}" class="shrink-0 px-4 py-1.5 rounded-full border border-white/10 text-sm text-white/80 whitespace-nowrap hover:border-primary/50 hover:text-primary transition-colors">${n.label}</a>`).join('');
         }
 
         /* Busca em tempo real (ignora acentos e maiúsculas) */
@@ -423,7 +420,7 @@
 
             sections.forEach(sec => {
                 let visibleCards = 0;
-                sec.querySelectorAll('a.hub-card').forEach(card => {
+                sec.querySelectorAll('.hub-card').forEach(card => {
                     const show = !q || normalize(card.getAttribute('data-search')).includes(q);
                     card.classList.toggle('hidden', !show);
                     if (show) visibleCards++;
