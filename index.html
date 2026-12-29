@@ -63,6 +63,16 @@
             box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .7);
             border-color: rgba(48, 232, 122, .5);
         }
+
+        /* Esconde a barra de rolagem horizontal (chips de categorias) */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
     </style>
 </head>
 
@@ -86,6 +96,10 @@
 
             <img src="centauro.gif" alt="Centauro Logo" class="h-10 w-auto shrink-0 hidden sm:block" />
         </div>
+        <!-- Navegação por categoria (somente mobile/tablet) -->
+        <nav id="category-nav-mobile" class="lg:hidden flex gap-2 px-6 pb-3 overflow-x-auto hide-scrollbar">
+            <!-- chips injetados por JS -->
+        </nav>
     </header>
 
     <!-- ============================================================
@@ -324,6 +338,12 @@
                 .map(cat => `<a href="#${slugify(cat)}" class="hover:text-primary transition-colors">${cat}</a>`)
                 .join('');
             document.getElementById('category-nav').innerHTML = navHtml;
+
+            // Navegação mobile: chips roláveis
+            const mobileNavHtml = [...order.keys()]
+                .map(cat => `<a href="#${slugify(cat)}" class="shrink-0 px-4 py-1.5 rounded-full border border-white/10 text-sm text-white/80 whitespace-nowrap hover:border-primary/50 hover:text-primary transition-colors">${cat}</a>`)
+                .join('');
+            document.getElementById('category-nav-mobile').innerHTML = mobileNavHtml;
         }
 
         /* Busca em tempo real (ignora acentos e maiúsculas) */
